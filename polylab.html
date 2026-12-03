@@ -47,6 +47,14 @@ input::placeholder{color:#9aa4b6}
 .technique{display:inline-block;margin-top:9px;padding:4px 9px;border-radius:999px;background:var(--blue-soft);color:#2448b7;font-size:.76rem;font-weight:800}
 .section-intro{font-size:.86rem;color:var(--muted);margin:-5px 0 13px}
 .rules{display:grid;gap:9px}
+.calculator{border:1px solid var(--line);border-radius:12px;padding:13px;margin:0 0 18px;background:#fbfcff}
+.calc-display{width:100%;text-align:right;font-size:1.35rem;font-variant-numeric:tabular-nums;margin:0 0 9px;background:#fff}
+.calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.calc-grid button{padding:10px 4px;background:#edf0f6;color:#25314a;font-size:.95rem}
+.calc-grid button.operator{background:var(--blue-soft);color:#2448b7}
+.calc-grid button.equals{background:var(--blue);color:#fff}
+.calc-grid button.wide{grid-column:span 2}
+.calc-status{min-height:1.2em;font-size:.75rem;color:var(--muted);margin:7px 0 0}
 .rule{border:1px solid var(--line);border-radius:10px;padding:11px 12px}
 .rule strong{display:block;font-size:.88rem;margin-bottom:3px}
 .rule p{font-size:.82rem;color:var(--muted);margin:4px 0}
@@ -88,8 +96,21 @@ footer{max-width:1120px;margin:0 auto;padding:0 18px 30px;color:var(--muted);fon
 <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
 </section>
 <aside class="panel" aria-labelledby="tips-heading">
+<h2>Quick calculator</h2>
+<div class="calculator" aria-label="Calculator">
+<input class="calc-display" id="calcDisplay" inputmode="decimal" aria-label="Calculator display" value="0">
+<div class="calc-grid">
+<button type="button" data-calc="clear" class="operator">AC</button><button type="button" data-calc="back">⌫</button><button type="button" data-value="(" class="operator">(</button><button type="button" data-value=")" class="operator">)</button>
+<button type="button" data-value="7">7</button><button type="button" data-value="8">8</button><button type="button" data-value="9">9</button><button type="button" data-value="/" class="operator">÷</button>
+<button type="button" data-value="4">4</button><button type="button" data-value="5">5</button><button type="button" data-value="6">6</button><button type="button" data-value="*" class="operator">×</button>
+<button type="button" data-value="1">1</button><button type="button" data-value="2">2</button><button type="button" data-value="3">3</button><button type="button" data-value="-" class="operator">−</button>
+<button type="button" data-value="0">0</button><button type="button" data-value=".">.</button><button type="button" data-value="^" class="operator">xʸ</button><button type="button" data-value="+" class="operator">+</button>
+<button type="button" data-calc="clear" class="wide">Clear</button><button type="button" data-calc="equals" class="equals wide">=</button>
+</div>
+<p class="calc-status" id="calcStatus">Supports +, −, ×, ÷, powers and parentheses.</p>
+</div>
 <h2 id="tips-heading">Algebra tricks reference</h2>
-<p class="section-intro">Use these techniques to decide what to do next. Work from the outside of the expression inward.</p>
+<p class="section-intro">Use these techniques to decide what to do next. Exercises focus on applying the rules, not large-number arithmetic.</p>
 <div class="rules">
 <div class="rule"><strong>1. Collect like terms</strong><p>Only terms with exactly the same variable part can be combined. Add or subtract their coefficients.</p><div class="example">3x² + 2x² = 5x²<br>7x − 4x = 3x</div><span class="when">Use when: terms have matching powers of x.</span></div>
 <div class="rule"><strong>2. Distributive property</strong><p>Multiply the term outside the brackets by every term inside. Keep track of negative signs.</p><div class="example">3(2x² − x + 4) = 6x² − 3x + 12</div><span class="when">Use when: a number or term multiplies a bracket.</span></div>
@@ -109,26 +130,26 @@ footer{max-width:1120px;margin:0 auto;padding:0 18px 30px;color:var(--muted);fon
 <div class="rule"><strong>16. Check the first and last terms</strong><p>The first term is the first part raised to n. The last term is the second part raised to n. These are useful quick checks.</p><div class="example">(x − 4)⁷ starts with x⁷ and ends with (−4)⁷ = −16384.</div><span class="when">Use when: checking the endpoints of a binomial expansion.</span></div>
 <div class="rule"><strong>17. Check the number of terms</strong><p>A binomial raised to power n has n + 1 terms before like terms are combined. Some coefficients may be zero only in more general expansions, but ordinary nonzero binomials have all these powers.</p><div class="example">Power 3 → 4 terms<br>Power 7 → 8 terms</div><span class="when">Use when: checking whether your expansion is missing a term.</span></div>
 <div class="rule"><strong>18. Substitute a value to check</strong><p>Evaluate the original expression and your expanded result at the same convenient x-value. The results must match. This catches many mistakes, but one matching value alone does not prove two polynomials are identical.</p><div class="example">Check (x − 2)³ at x = 3:<br>Original: (3 − 2)³ = 1<br>Expanded: 27 − 54 + 36 − 8 = 1</div><span class="when">Use as a final error check, not as a replacement for algebra.</span></div>
+<div class="rule"><strong>16. Multiply a long chain efficiently</strong><p>Group factors into useful pairs. Look for opposite signs and difference-of-squares patterns before expanding everything.</p><div class="example">(x + 2)(x − 2)(x + 1)(x − 1)<br>= (x² − 4)(x² − 1)</div><span class="when">Use when: several linear factors are multiplied together.</span></div>
+<div class="rule"><strong>17. Multiply polynomials step by step</strong><p>Multiply two factors first, collect like terms, then multiply the result by the next factor. Keep the intermediate polynomial organised.</p><div class="example">A · B · C = (A · B) · C</div><span class="when">Use when: a long chain has no obvious special identity.</span></div>
+<div class="rule"><strong>18. Check with substitution</strong><p>Evaluate the original and expanded expressions at a convenient value. If the results differ, the expansion contains an error.</p><div class="example">Check (x − 2)³ at x = 3:<br>Original: 1<br>Expanded: 27 − 54 + 36 − 8 = 1</div><span class="when">Use as a quick error check, not as a proof of identity.</span></div>
 <div class="note"><strong>Good habit:</strong> Do one operation at a time. Expand first, then collect like terms, then arrange the result in descending powers. For higher binomial powers, check the coefficient row, exponent pattern, signs, first and last terms, and total number of terms. Do not combine unlike terms such as x² and x.</div>
 </aside>
 </main>
-<footer>Polynomial Lab generates structured practice exercises with integer coefficients. Answers are checked algebraically, so equivalent expressions are accepted even if the terms are entered in a different order.</footer>
+<footer>Polynomial Lab generates structured practice exercises with small integer coefficients and longer factor chains. Answers are checked algebraically, so equivalent expressions are accepted even if the terms are entered in a different order.</footer>
 <script>
 const $=id=>document.getElementById(id);
 let current=null;
 const pick=xs=>xs[Math.floor(Math.random()*xs.length)];
-const signed=n=>n<0?`− ${Math.abs(n)}`:`+ ${n}`;
+const fmt=n=>n<0?`− ${Math.abs(n)}`:`+ ${n}`;
 function poly(coeffs){
  const parts=[];
  for(let power=coeffs.length-1;power>=0;power--){
   const c=coeffs[power];
-  if(c===0)continue;
-  const abs=Math.abs(c);
-  const variable=power===0?"":power===1?"x":`x<sup>${power}</sup>`;
-  const magnitude=power===0||abs!==1?String(abs):"";
-  const term=magnitude+variable;
-  if(parts.length===0)parts.push(c<0?`−${term}`:term);
-  else parts.push(`${c<0?"−":"+"} ${term}`);
+  if(!c)continue;
+  const abs=Math.abs(c),variable=power===0?"":power===1?"x":`x<sup>${power}</sup>`;
+  const term=(power===0||abs!==1?String(abs):"")+variable;
+  parts.push(parts.length?`${c<0?"−":"+"} ${term}`:c<0?`−${term}`:term);
  }
  return parts.length?parts.join(" "):"0";
 }
@@ -136,100 +157,38 @@ function plainPoly(coeffs){
  const parts=[];
  for(let power=coeffs.length-1;power>=0;power--){
   const c=coeffs[power];
-  if(c===0)continue;
-  const abs=Math.abs(c);
-  const variable=power===0?"":power===1?"x":`x^${power}`;
+  if(!c)continue;
+  const abs=Math.abs(c),variable=power===0?"":power===1?"x":`x^${power}`;
   const term=(power===0||abs!==1?String(abs):"")+variable;
-  if(parts.length===0)parts.push(c<0?`-${term}`:term);
-  else parts.push(`${c<0?"-":"+"} ${term}`);
+  parts.push(parts.length?`${c<0?"-":"+"} ${term}`:c<0?`-${term}`:term);
  }
  return parts.length?parts.join(" "):"0";
 }
-function bracket(coeffs){return `(${poly(coeffs)})`;}
-function add(a,b){const n=Math.max(a.length,b.length);return Array.from({length:n},(_,i)=>(a[i]||0)+(b[i]||0));}
+function bracket(a){return `(${poly(a)})`;}
+function add(a,b){return Array.from({length:Math.max(a.length,b.length)},(_,i)=>(a[i]||0)+(b[i]||0));}
 function scale(a,k){return a.map(v=>v*k);}
 function multiply(a,b){const out=Array(a.length+b.length-1).fill(0);a.forEach((v,i)=>b.forEach((w,j)=>out[i+j]+=v*w));return out;}
+function choose(n,k){let r=1;for(let i=1;i<=k;i++)r=r*(n-i+1)/i;return Math.round(r);}
 function exercise(category,expression,answer,steps,technique){return {category,expression,answer,steps,technique};}
-function choose(n,k){
- let result=1;
- for(let i=1;i<=k;i++)result=result*(n-i+1)/i;
- return Math.round(result);
-}
-function binomialCoefficients(n,a){
- const coeffs=Array(n+1).fill(0);
- for(let k=0;k<=n;k++)coeffs[n-k]=choose(n,k)*Math.pow(a,k);
- return coeffs;
-}
 const generators=[
-()=>{
- const n=pick([3,4,5,6,7]);
- const a=pick([-3,-2,2,3]);
- const answer=binomialCoefficients(n,a);
- const row=Array.from({length:n+1},(_,k)=>choose(n,k)).join(", ");
- return exercise("Higher binomial power",`(x ${signed(a)})<sup>${n}</sup>`,answer,[`Recognize a binomial raised to power ${n}. Use the binomial theorem rather than multiplying ${n} brackets one at a time.`,`The coefficients come from row ${n} of Pascal's triangle: ${row}.`,`The powers of x descend from x^${n} to x⁰, while the powers of ${a} ascend from ${a}⁰ to ${a}^${n}.`,`Calculate each term using coefficient × x power × constant power. If the constant is negative, the signs alternate; if it is positive, all terms are positive.` ,`Check that there are ${n+1} terms, the first term is x^${n}, and the last term is ${Math.pow(a,n)}.`,`Collect and arrange the terms. The expanded result is ${plainPoly(answer)}.`],"Binomial theorem and Pascal's triangle");
-},
-()=>{
- const a=pick([1,2,3,4,-2]);const b=pick([-4,-2,1,3,5]);const c=pick([-5,-2,1,3]);
- const d=pick([1,2,3,-1]);const e=pick([-3,-1,2,4]);const f=pick([-4,1,2,5]);
- const p=[c,b,a],q=[f,e,d],r=add(p,q);
- return exercise("Collect like terms",`${bracket(p)} + ${bracket(q)}`,r,[`Remove the brackets. There is a plus sign between them, so every sign stays the same.`,`Group terms with the same power: (${a}x² ${signed(d)}x²) + (${b}x ${signed(e)}x) + (${c} ${signed(f)}).`,`Add the coefficients of each group: x² coefficient ${a+d}, x coefficient ${b+e}, constant ${c+f}.`,`Write the result in descending powers of x: ${plainPoly(r)}.`],"Collecting like terms");
-},
-()=>{
- const k=pick([-3,-2,2,3,4]);const a=pick([1,2,3,-1]);const b=pick([-4,-2,1,3]);const c=pick([-3,-1,2,5]);
- const p=[c,b,a],r=scale(p,k);
- return exercise("Distributive property",`${k}${bracket(p)}`,r,[`Multiply the outside factor ${k} by every term inside the brackets.`,`Multiply the x² term: ${k} × ${a}x² = ${k*a}x².`,`Multiply the x term: ${k} × (${b}x) = ${k*b}x.`,`Multiply the constant: ${k} × (${c}) = ${k*c}.`,`Put the expanded terms together: ${plainPoly(r)}.`],"Distributing a factor");
-},
-()=>{
- const a=pick([-5,-3,-2,2,3,4]);const b=pick([-4,-2,1,3,5]);const c=pick([-3,-1,2,4]);
- const p=[c,b,a],r=scale(p,-1);
- return exercise("Negative bracket",`−${bracket(p)}`,r,[`The minus sign in front of the bracket means multiply every term inside by −1.`,`Change the sign of the x² term: ${a}x² becomes ${-a}x².`,`Change the sign of the x term: ${b}x becomes ${-b}x.`,`Change the sign of the constant: ${c} becomes ${-c}.`,`Collect the resulting terms: ${plainPoly(r)}.`],"Distributing a negative sign");
-},
-()=>{
- const a=pick([-5,-3,-2,2,3,4]);const b=pick([-5,-2,1,3,4]);
- const r=multiply([a,1],[b,1]);
- return exercise("Multiply two binomials",`(x ${signed(a)})(x ${signed(b)})`,r,[`Multiply each term in the first bracket by each term in the second bracket.`,`First: x × x = x².`,`Outer and inner products: ${b}x and ${a}x.`,`Last: ${a} × ${b} = ${a*b}.`,`Collect the two x terms: ${a}x ${signed(b)}x = ${a+b}x.`,`The simplified result is ${plainPoly(r)}.`],"FOIL / distributive property");
-},
-()=>{
- const a=pick([-5,-4,-3,-2,2,3,4,5]);
- const r=[a*a,2*a,1];
- return exercise("Square of a sum",`(x ${signed(a)})²`,r,[`Recognize the pattern (u + v)² = u² + 2uv + v².`,`Here u = x and v = ${a}.`,`Square the first term: x².`,`Double the product: 2 × x × ${a} = ${2*a}x.`,`Square the last term: ${a}² = ${a*a}.`,`Combine the terms: ${plainPoly(r)}.`],"Perfect-square identity");
-},
-()=>{
- const a=pick([-5,-4,-3,-2,2,3,4,5]);
- const r=[-a*a,0,1];
- return exercise("Difference of squares",`(x ${signed(a)})(x ${signed(-a)})`,r,[`The brackets have matching terms with opposite signs. This is the identity (u + v)(u − v) = u² − v².`,`The middle terms cancel: ${a}x and ${-a}x add to zero.`,`Square x to get x².`,`Square the constant ${a} to get ${a*a}, then subtract it.`,`The result is ${plainPoly(r)}.`],"Difference-of-squares identity");
-},
-()=>{
- const a=pick([2,3,4,5]);
- const r=[a*a,-2*a,1];
- return exercise("Square of a difference",`(x − ${a})²`,r,[`Recognize the pattern (u − v)² = u² − 2uv + v².`,`Here u = x and v = ${a}.`,`Square the first term: x².`,`Subtract twice the product: −2 × x × ${a} = ${-2*a}x.`,`Square the last term: ${a}² = ${a*a}.`,`The simplified result is ${plainPoly(r)}.`],"Perfect-square identity");
-},
-()=>{
- const a=pick([-4,-3,-2,2,3,4]);const b=pick([-4,-2,2,3,5]);const m=pick([1,2,3]);const n=pick([1,2,3]);
- const r=Array(m+n+1).fill(0);r[m+n]=a*b;
- const monomial=(c,p)=>`${c<0?"−":""}${Math.abs(c)===1&&p>0?"":Math.abs(c)}x${p===1?"":`<sup>${p}</sup>`}`;
- return exercise("Multiply monomials",`${monomial(a,m)} · ${monomial(b,n)}`,r,[`Multiply the numerical coefficients: ${a} × ${b} = ${a*b}.`,`The variable factors have the same base x, so add their exponents: x^${m} × x^${n} = x^${m+n}.`,`Combine the coefficient and variable part: ${plainPoly(r)}.`],"Product rule for powers");
-},
-()=>{
- const p=[pick([-4,-2,1,3]),pick([-3,-1,2,4]),pick([1,2,3])];
- const q=[pick([-3,-1,2,5]),pick([-4,-2,1,3]),pick([-2,1,2,4])];
- const r=add(p,scale(q,-1));
- return exercise("Subtract polynomials",`${bracket(p)} − ${bracket(q)}`,r,[`Keep the first polynomial unchanged.`,`Distribute the minus sign across the second bracket, changing every sign: ${plainPoly(scale(q,-1))}.`,`Combine the constant terms, x terms, and x² terms separately.`,`Arrange the result in descending powers: ${plainPoly(r)}.`],"Subtracting polynomials and collecting like terms");
-},
-()=>{
- const a=pick([-3,-2,1,2,3]);const b=pick([-4,-2,1,3]);const c=pick([-3,-1,2,4]);
- const p=[c,b,1],q=[a,1],r=multiply(p,q);
- return exercise("Multiply a binomial and trinomial",`(x ${signed(a)})${bracket(p)}`,r,[`Distribute x across every term in the trinomial: x³ ${signed(b)}x² ${signed(c)}x.`,`Distribute ${a} across every term: ${a}x² ${signed(a*b)}x ${signed(a*c)}.`,`Combine the x² terms: ${b}x² ${signed(a)}x² = ${b+a}x².`,`Combine the x terms: ${c}x ${signed(a*b)}x = ${c+a*b}x.`,`Keep the x³ term and constant, then arrange by descending powers: ${plainPoly(r)}.`],"Distributive property and collecting like terms");
-}
+()=>{const a=pick([-2,-1,1,2]),b=pick([-2,-1,1,2]),c=pick([-2,1,2]),d=pick([-2,1,2]);const p=[c,b,a],q=[d,a,b],r=add(p,q);return exercise("Collect like terms",`${bracket(p)} + ${bracket(q)}`,r,["Remove the brackets. A plus sign means every term keeps its sign.",`Combine the x² terms: ${a}x² + ${b}x² = ${a+b}x².`,`Combine the x terms and constants in the same way.`,`Write the result in descending powers: ${plainPoly(r)}.`],"Collecting like terms");},
+()=>{const k=pick([-2,-1,2,3]),a=pick([1,2,-1]),b=pick([-2,1,2]),c=pick([-2,1,2]);const p=[c,b,a],r=scale(p,k);return exercise("Distributive property",`${k}${bracket(p)}`,r,[`Multiply ${k} by every term inside the bracket.`,`The x² term becomes ${k*a}x².`,`The x term becomes ${k*b}x and the constant becomes ${k*c}.`,`Collect the result: ${plainPoly(r)}.`],"Distributing a factor");},
+()=>{const a=pick([-2,-1,1,2]),b=pick([-2,1,2]),c=pick([-2,1,2]);const p=[c,b,a],r=scale(p,-1);return exercise("Negative bracket",`−${bracket(p)}`,r,["A minus before a bracket changes the sign of every term inside it.",`The x² term changes from ${a}x² to ${-a}x².`,`The x term and constant also change signs.`,`The result is ${plainPoly(r)}.`],"Distributing a negative sign");},
+()=>{const a=pick([-2,-1,1,2]),b=pick([-2,-1,1,2]);const r=multiply([a,1],[b,1]);return exercise("Multiply two binomials",`(x ${fmt(a)})(x ${fmt(b)})`,r,["Multiply every term in the first bracket by every term in the second.","The first product is x · x = x².",`The two middle products are ${a}x and ${b}x.`,`The constant product is ${a*b}.`,`Collect the middle terms. The result is ${plainPoly(r)}.`],"Distributive property / FOIL");},
+()=>{const a=pick([1,2,3]);const r=[a*a,2*a,1];return exercise("Square of a sum",`(x + ${a})²`,r,["Use (u + v)² = u² + 2uv + v².","Square the first term to get x².",`Double the product: 2 · x · ${a} = ${2*a}x.`,`Square the constant: ${a}² = ${a*a}.`,`The result is ${plainPoly(r)}.`],"Perfect-square identity");},
+()=>{const a=pick([1,2,3]);const r=[a*a,-2*a,1];return exercise("Square of a difference",`(x − ${a})²`,r,["Use (u − v)² = u² − 2uv + v².","Square the first term to get x².",`Subtract twice the product: −2 · x · ${a} = ${-2*a}x.`,`Square the constant: ${a}² = ${a*a}.`,`The result is ${plainPoly(r)}.`],"Perfect-square identity");},
+()=>{const a=pick([1,2,3]);const r=[-a*a,0,1];return exercise("Difference of squares",`(x + ${a})(x − ${a})`,r,["Recognise (u + v)(u − v) = u² − v².","The two middle terms cancel each other.",`Square x and subtract ${a}² = ${a*a}.`,`The result is ${plainPoly(r)}.`],"Difference-of-squares identity");},
+()=>{const a=pick([-2,2]),m=pick([1,2]),b=pick([-2,2]),n=pick([1,2]);const r=Array(m+n+1).fill(0);r[m+n]=a*b;return exercise("Multiply monomials",`${a}x^${m} · ${b}x^${n}`,r,[`Multiply the coefficients: ${a} · ${b} = ${a*b}.`,`Add the exponents because the base is the same: x^${m} · x^${n} = x^${m+n}.`,`The result is ${plainPoly(r)}.`],"Product rule for powers");},
+()=>{const a=pick([-2,-1,1,2]),b=pick([-2,1,2]),c=pick([-2,1,2]);const p=[c,b,a],q=[-c,a,-b],r=add(p,scale(q,-1));return exercise("Subtract polynomials",`${bracket(p)} − ${bracket(q)}`,r,["Keep the first polynomial unchanged.","Distribute the minus sign across every term in the second bracket.","Combine terms with matching powers.",`The result is ${plainPoly(r)}.`],"Subtracting and collecting like terms");},
+()=>{const a=pick([-2,-1,1,2]),b=pick([-2,1,2]),c=pick([-2,1,2]);const r=multiply([a,1],[c,b,1]);return exercise("Binomial times trinomial",`(x ${fmt(a)})(x² ${fmt(b)}x ${fmt(c)})`,r,["Distribute the x from the binomial across all three terms.",`Distribute ${a} across all three terms.`,`Collect the two x² terms and the two x terms.`,`The result is ${plainPoly(r)}.`],"Distributive property and collecting like terms");},
+()=>{const a=pick([1,2]);const r=[a**3,3*a*a,3*a,1];return exercise("Cube of a sum",`(x + ${a})³`,r,["Use (u + v)³ = u³ + 3u²v + 3uv² + v³.","The coefficient pattern is 1, 3, 3, 1.","The powers of x descend from 3 to 0; the powers of the constant ascend from 0 to 3.",`Substitute ${a} and simplify each term.`,`The result is ${plainPoly(r)}.`],"Cube identity / binomial theorem");},
+()=>{const a=pick([1,2]);const r=[-(a**3),3*a*a,-3*a,1];return exercise("Cube of a difference",`(x − ${a})³`,r,["Use (u − v)³ = u³ − 3u²v + 3uv² − v³.","The coefficient pattern is 1, 3, 3, 1, with alternating signs.",`Substitute ${a} for v and calculate each term.`,`The result is ${plainPoly(r)}.`],"Cube identity / binomial theorem");},
+()=>{const n=pick([3,4,5,6]),a=pick([-2,-1,1,2]),r=Array(n+1).fill(0);for(let k=0;k<=n;k++)r[n-k]=choose(n,k)*a**k;const row=Array.from({length:n+1},(_,k)=>choose(n,k)).join(", ");return exercise("Binomial theorem",`(x ${fmt(a)})<sup>${n}</sup>`,r,[`Use the binomial theorem for power ${n}.`,`The Pascal row is ${row}.`,`The powers of x descend from ${n} to 0; the powers of ${a} ascend from 0 to ${n}.`,"Apply the signs and calculate each term.",`The result is ${plainPoly(r)}.`],"Binomial theorem and Pascal's triangle");},
+()=>{const a=pick([1,2,3]);let r=[1];for(const k of [a,-a,1,-1])r=multiply(r,[k,1]);return exercise("Four-factor chain",`(x + ${a})(x − ${a})(x + 1)(x − 1)`,r,["Look for two difference-of-squares pairs.",`(x + ${a})(x − ${a}) = x² − ${a*a}.`,`(x + 1)(x − 1) = x² − 1.`,"Multiply the two quadratics and collect like powers.",`The result is ${plainPoly(r)}.`],"Pairing factors / difference of squares");},
+()=>{let r=[1];for(const k of [1,-1,2,-2,3,-3])r=multiply(r,[k,1]);return exercise("Six-factor chain","(x + 1)(x − 1)(x + 2)(x − 2)(x + 3)(x − 3)",r,["Do not expand all six brackets at once.","Pair opposite constants: (x + 1)(x − 1), (x + 2)(x − 2), and (x + 3)(x − 3).","Apply the difference-of-squares identity to get (x² − 1)(x² − 4)(x² − 9).","Multiply the first two quadratics, then multiply by the third.",`The result is ${plainPoly(r)}.`],"Long chain / strategic grouping");},
+()=>{const factors=[pick([1,2]),pick([1,2]),pick([1,2])];let r=[1];for(const k of factors)r=multiply(r,[k,1]);return exercise("Three-factor chain",factors.map(k=>`(x + ${k})`).join(""),r,["Multiply two brackets first.","Collect like terms in the resulting quadratic.","Multiply that quadratic by the remaining bracket.",`Collect the like powers. The result is ${plainPoly(r)}.`],"Sequential multiplication and collecting like terms");}
 ];
-function newExercise(){
- current=pick(generators)();
- $("category").textContent=current.category;
- $("expression").innerHTML=current.expression;
- $("answer").value="";
- $("feedback").className="feedback";
- $("feedback").innerHTML="";
-}
+function newExercise(){current=pick(generators)();$("category").textContent=current.category;$("expression").innerHTML=current.expression;$("answer").value="";$("feedback").className="feedback";$("feedback").innerHTML="";}
 function parsePolynomial(input){
  let s=input.toLowerCase().replaceAll("−","-").replaceAll("–","-").replaceAll("·","*").replaceAll(" ","").replaceAll("*","");
  if(!s)return null;
@@ -245,7 +204,7 @@ function parsePolynomial(input){
   if(!match)return null;
   const coefficient=match[1]===""?1:Number(match[1]);
   const power=match[2]===undefined?1:Number(match[2]);
-  if(power>8||!Number.isSafeInteger(power))return null;
+  if(power>12||!Number.isSafeInteger(power))return null;
   coeffs[power]=(coeffs[power]||0)+sign*coefficient;
  }
  return coeffs.length?coeffs:[0];
@@ -280,7 +239,19 @@ $("checkButton").addEventListener("click",checkAnswer);
 $("nextButton").addEventListener("click",newExercise);
 $("revealButton").addEventListener("click",showSolution);
 $("answer").addEventListener("keydown",event=>{if(event.key==="Enter")checkAnswer();});
+const calcDisplay=$("calcDisplay");
+function calculateExpression(source){
+ const tokens=source.match(/\d+(?:\.\d+)?|[()+\-*/^]/g)||[];
+ if(tokens.join("")!==source.replace(/\s/g,""))throw new Error("Invalid character");
+ let i=0;
+ function primary(){const t=tokens[i++];if(t==="+")return primary();if(t==="-")return -primary();if(t==="("){const v=expression();if(tokens[i++]!==")")throw new Error("Missing )");return v;}if(t===undefined||!/^\d+(?:\.\d+)?$/.test(t))throw new Error("Expected a number");return Number(t);}
+ function power(){const v=primary();if(tokens[i]==="^"){i++;return v**power();}return v;}
+ function term(){let v=power();while(tokens[i]==="*"||tokens[i]==="/"){const op=tokens[i++],n=power();v=op==="*"?v*n:v/n;}return v;}
+ function expression(){let v=term();while(tokens[i]==="+"||tokens[i]==="-"){const op=tokens[i++],n=term();v=op==="+"?v+n:v-n;}return v;}
+ const result=expression();if(i!==tokens.length||!Number.isFinite(result))throw new Error("Invalid expression");return Number(result.toPrecision(12));
+}
+document.querySelectorAll("[data-value]").forEach(button=>button.addEventListener("click",()=>{if(calcDisplay.value==="0")calcDisplay.value="";calcDisplay.value+=button.dataset.value;$("calcStatus").textContent="";}));
+document.querySelectorAll("[data-calc]").forEach(button=>button.addEventListener("click",()=>{const action=button.dataset.calc;if(action==="clear"){calcDisplay.value="0";$("calcStatus").textContent="Cleared.";}else if(action==="back"){calcDisplay.value=calcDisplay.value.slice(0,-1)||"0";}else{try{calcDisplay.value=String(calculateExpression(calcDisplay.value));$("calcStatus").textContent="Calculated.";}catch(e){$("calcStatus").textContent="Check the expression.";}}}));
+calcDisplay.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();try{calcDisplay.value=String(calculateExpression(calcDisplay.value));$("calcStatus").textContent="Calculated.";}catch(e){$("calcStatus").textContent="Check the expression.";}}});
 newExercise();
 </script>
-</body>
-</html>
