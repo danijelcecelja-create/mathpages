@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limit Lab — Learn Limits by Solving</title>
+<meta name="description" content="Generate limit exercises, check one-sided and two-sided limits, and follow a guided solving workflow.">
+<style>
+:root{color-scheme:light;--ink:#172033;--muted:#647089;--line:#dce2ec;--paper:#f5f7fb;--card:#fff;--blue:#315ee8;--blue-soft:#edf2ff;--green:#16794a;--green-soft:#eaf7ef;--red:#b42335;--red-soft:#fff0f1;--amber:#946200;--amber-soft:#fff7df;--shadow:0 12px 35px rgba(28,43,78,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#111c35;color:#fff;padding:30px 22px 27px}
+.header-inner,main{max-width:1120px;margin:auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:800;color:#aebeff}
+h1{font-size:clamp(2rem,4vw,3rem);line-height:1.08;margin:7px 0}
+header p{margin:9px 0 0;color:#cbd4e8;max-width:690px}
+main{padding:26px 18px 60px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.85fr);gap:20px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:var(--shadow)}
+.panel h2{font-size:1.2rem;margin:0 0 13px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;border-radius:999px;background:var(--blue-soft);color:#2448b7;padding:4px 10px;font-size:.76rem;font-weight:750}
+.expression{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.45rem,3vw,2rem);text-align:center;padding:25px 12px;margin:12px 0 18px;background:#f8faff;border:1px solid #e7ecf8;border-radius:13px;overflow-wrap:anywhere}
+.target{text-align:center;color:var(--muted);font-size:.92rem;margin-top:-8px;margin-bottom:16px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+button{border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:750;cursor:pointer;transition:transform .12s,background .12s}
+button:hover{transform:translateY(-1px)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9db2ff;outline-offset:2px}
+.primary{background:var(--blue);color:#fff}
+.secondary{background:#edf0f6;color:#25314a}
+.ghost{background:transparent;color:var(--blue);border:1px solid var(--line)}
+.answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+label{display:block;font-size:.83rem;font-weight:750;color:#35415a;margin-bottom:6px}
+input{width:100%;border:1px solid #cbd3e1;border-radius:9px;padding:11px 10px;font:inherit;color:var(--ink);min-width:0}
+input::placeholder{color:#9aa4b6}
+.hint{font-size:.78rem;color:var(--muted);margin:7px 0 0}
+.feedback{margin-top:16px;border-radius:12px;padding:15px;display:none}
+.feedback.good{display:block;background:var(--green-soft);border:1px solid #bde5ca;color:#145c3b}
+.feedback.bad{display:block;background:var(--red-soft);border:1px solid #f1c3c8;color:#8f1d2c}
+.feedback h3{margin:0 0 5px;font-size:1rem}
+.feedback p{margin:5px 0}
+.solution{margin-top:12px;padding-top:12px;border-top:1px solid currentColor}
+.solution ol{padding-left:22px;margin:8px 0}
+.solution li{margin:6px 0}
+.workflow-step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.workflow-step:last-child{border:0;padding-bottom:0}
+.number{width:28px;height:28px;flex:0 0 28px;border-radius:50%;display:grid;place-items:center;background:var(--blue-soft);color:#2448b7;font-weight:800;font-size:.85rem}
+.workflow-step strong{display:block;margin-bottom:2px}
+.workflow-step p{margin:0;color:var(--muted);font-size:.88rem}
+.note{font-size:.85rem;color:var(--muted);background:#f7f8fb;border-radius:10px;padding:12px;margin-top:15px}
+.rules{display:grid;gap:9px;margin-top:12px}
+.rule{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.rule strong{display:block;font-size:.87rem}
+.rule span{font-size:.82rem;color:var(--muted)}
+footer{max-width:1120px;margin:0 auto;padding:0 18px 30px;color:var(--muted);font-size:.8rem}
+@media(max-width:850px){main{grid-template-columns:1fr}.answers{grid-template-columns:1fr}}
+@media(max-width:480px){.panel{padding:17px}.actions button{flex:1}}
+</style>
+</head>
+<body>
+<header>
+<div class="header-inner">
+<div class="eyebrow">Interactive mathematics practice</div>
+<h1>Limit Lab</h1>
+<p>Explore what a function does near a target value. Work out both one-sided limits, decide whether the two-sided limit exists, and learn from the reasoning.</p>
+</div>
+</header>
+<main>
+<section class="panel" aria-labelledby="exercise-heading">
+<div class="topline">
+<h2 id="exercise-heading">Your exercise</h2>
+<span class="pill" id="category">Continuous function</span>
+</div>
+<div class="expression" id="expression" aria-live="polite">f(x) = x + 2</div>
+<div class="target" id="target">Find the limits as x approaches 1.</div>
+<div class="answers">
+<div>
+<label for="leftAnswer">Left-hand limit</label>
+<input id="leftAnswer" autocomplete="off" placeholder="e.g. 3, +infinity, DNE">
+</div>
+<div>
+<label for="rightAnswer">Right-hand limit</label>
+<input id="rightAnswer" autocomplete="off" placeholder="e.g. 3, -infinity, DNE">
+</div>
+<div>
+<label for="twoAnswer">Two-sided limit</label>
+<input id="twoAnswer" autocomplete="off" placeholder="e.g. 3, +infinity, DNE">
+</div>
+</div>
+<p class="hint">Enter a number, +infinity, -infinity or DNE. You can also use ∞, -∞, inf, -inf or does not exist.</p>
+<div class="actions">
+<button class="primary" id="checkButton">Check answers</button>
+<button class="secondary" id="nextButton">New exercise</button>
+<button class="ghost" id="revealButton">Reveal solution</button>
+</div>
+<div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+</section>
+<aside class="panel" aria-labelledby="workflow-heading">
+<h2 id="workflow-heading">Limit-solving workflow</h2>
+<div class="workflow-step">
+<div class="number">1</div>
+<div><strong>Identify the target and direction</strong><p>Is x approaching a from both sides, from the left, or from the right?</p></div>
+</div>
+<div class="workflow-step">
+<div class="number">2</div>
+<div><strong>Try direct substitution</strong><p>If the function is continuous at the target, substitution gives the limit. An undefined result needs further investigation.</p></div>
+</div>
+<div class="workflow-step">
+<div class="number">3</div>
+<div><strong>Investigate each side separately</strong><p>Determine what f(x) approaches from the left and from the right. Use the formula valid on that side.</p></div>
+</div>
+<div class="workflow-step">
+<div class="number">4</div>
+<div><strong>Compare the one-sided limits</strong><p>If both approach the same finite value, the two-sided finite limit exists. If they differ, the two-sided limit does not exist.</p></div>
+</div>
+<div class="workflow-step">
+<div class="number">5</div>
+<div><strong>Check unbounded or oscillating behaviour</strong><p>For infinity, test whether values exceed every finite threshold. For oscillation, check whether the function settles towards one value.</p></div>
+</div>
+<div class="note"><strong>Important:</strong> A function does not need to be defined at the target for its limit to exist. A failed attempt to find a limit is not proof that no limit exists.</div>
+<h2 style="margin-top:23px">How to classify the result</h2>
+<div class="rules">
+<div class="rule"><strong>Finite limit</strong><span>Function values get arbitrarily close to one finite number.</span></div>
+<div class="rule"><strong>+∞ or −∞</strong><span>Function values eventually exceed every positive threshold, or fall below every negative threshold.</span></div>
+<div class="rule"><strong>DNE — does not exist</strong><span>No single finite or extended-real limit describes the behaviour. For example, the sides disagree or the function oscillates.</span></div>
+</div>
+</aside>
+</main>
+<footer>Limit Lab is an educational practice tool. Its generated exercises use predefined mathematical patterns with varied parameters; explanations show the reasoning for the selected exercise.</footer>
+<script>
+const $ = id => document.getElementById(id);
+let current = null;
+
+const exercises = [
+{
+category:"Continuous function",
+make:()=>{const a=pick([-3,-2,-1,1,2,3]);const m=pick([1,2,3,-1]);const b=pick([-4,-2,1,3,5]);const L=m*a+b;return pack(`f(x) = ${linear(m,b)}`,a,L,L,L,[
+`The function is linear, so it is continuous at x = ${a}.`,
+`Direct substitution gives ${m} × ${a} ${signed(b)} = ${L}.`,
+`Approaching from either side gives the same value, ${L}.`,
+`The left and right limits agree, so the two-sided limit is ${L}.`
+]);}
+},
+{
+category:"Removable discontinuity",
+make:()=>{const a=pick([-3,-2,1,2,3]);const b=pick([-4,-1,2,5]);const L=a+b;return pack(`f(x) = (x² ${signed(-(a*a))}) / (x ${signed(-a)})`,a,L,L,L,[
+`Direct substitution produces 0/0, so substitution alone is inconclusive.`,
+`Factor the numerator: x² − ${a*a} = (x ${signed(-a)})(x ${signed(a)}).`,
+`For x ≠ ${a}, cancel the common factor. The expression simplifies to x ${signed(a)}.`,
+`As x approaches ${a} from either side, the simplified expression approaches ${L}.`,
+`Both one-sided limits equal ${L}, so the two-sided limit exists and equals ${L}.`
+]);}
+},
+{
+category:"Jump discontinuity",
+make:()=>{const left=pick([-3,-2,0,1,2]);let right=pick([-3,-2,0,1,2]);while(right===left)right=pick([-3,-2,0,1,2]);const a=pick([-2,0,2]);return pack(`f(x) = { ${left} if x < ${a}; ${right} if x > ${a} }`,a,left,right,"DNE",[
+`For x values just to the left of ${a}, use the first branch. It is constant at ${left}.`,
+`Therefore the left-hand limit is ${left}.`,
+`For x values just to the right of ${a}, use the second branch. It is constant at ${right}.`,
+`Therefore the right-hand limit is ${right}.`,
+`The one-sided limits are different (${left} and ${right}), so the two-sided limit does not exist.`
+]);}
+},
+{
+category:"Vertical asymptote",
+make:()=>{const a=pick([-2,-1,0,1,2]);return pack(`f(x) = 1 / (x ${signed(-a)})`,a,"-infinity","+infinity","DNE",[
+`The denominator approaches zero. Inspect its sign on each side of x = ${a}.`,
+`Immediately to the left, x − (${a}) is negative and very close to zero. Its reciprocal tends to −∞.`,
+`Immediately to the right, x − (${a}) is positive and very close to zero. Its reciprocal tends to +∞.`,
+`The one-sided behaviours disagree, so the two-sided limit does not exist.`
+]);}
+},
+{
+category:"Positive infinite limit",
+make:()=>{const a=pick([-2,-1,0,1,2]);return pack(`f(x) = 1 / (x ${signed(-a)})²`,a,"+infinity","+infinity","+infinity",[
+`The denominator is a square, so it is positive on both sides of x = ${a}.`,
+`As x approaches ${a}, the squared denominator approaches zero through positive values.`,
+`Its reciprocal grows beyond every finite positive threshold from both sides.`,
+`Both one-sided limits are +∞, so the two-sided limit is +∞ (in the extended-real sense).`
+]);}
+},
+{
+category:"Oscillating function",
+make:()=>{return pack("f(x) = sin(1 / x)",0,"DNE","DNE","DNE",[
+`As x approaches zero from either side, 1/x becomes unbounded in magnitude.`,
+`The sine function keeps oscillating between −1 and 1; it does not settle towards one value.`,
+`There are sequences approaching zero on which the function equals 1, and other sequences on which it equals −1.`,
+`Therefore neither one-sided limit exists, and the two-sided limit does not exist.`
+]);}
+},
+{
+category:"Negative infinite limit",
+make:()=>{const a=pick([-2,-1,0,1,2]);return pack(`f(x) = −1 / (x ${signed(-a)})²`,a,"-infinity","-infinity","-infinity",[
+`The squared denominator is positive on both sides of x = ${a}.`,
+`As x approaches ${a}, the denominator approaches zero through positive values.`,
+`The negative numerator makes the quotient decrease without bound on both sides.`,
+`Both one-sided limits are −∞, so the two-sided limit is −∞ (in the extended-real sense).`
+]);}
+}
+];
+
+function pack(expr,a,left,right,both,steps){return {expr,a,left,right,both,steps};}
+function pick(xs){return xs[Math.floor(Math.random()*xs.length)];}
+function signed(n){return n<0?`− ${Math.abs(n)}`:`+ ${n}`;}
+function linear(m,b){let first=m===1?"x":m===-1?"−x":`${m}x`;return b===0?first:`${first} ${signed(b)}`;}
+function newExercise(){
+ const source=pick(exercises);
+ current=source.make();
+ $("category").textContent=source.category;
+ $("expression").textContent=current.expr;
+ $("target").textContent=`Find the left-hand, right-hand and two-sided limits as x approaches ${current.a}.`;
+ ["leftAnswer","rightAnswer","twoAnswer"].forEach(id=>$(id).value="");
+ $("feedback").className="feedback";
+ $("feedback").innerHTML="";
+}
+function normalize(value){
+ let s=value.trim().toLowerCase().replaceAll("∞","infinity").replaceAll("−","-").replace(/\s+/g,"");
+ if(["dne","doesnotexist","doesntexist","undefined","noexist"].includes(s))return "DNE";
+ if(["+infinity","infinity","+inf","inf","∞","+∞"].includes(s))return "+infinity";
+ if(["-infinity","-inf","-∞"].includes(s))return "-infinity";
+ if(s==="")return null;
+ const n=Number(s);
+ return Number.isFinite(n)?n:null;
+}
+function equalAnswer(raw,expected){
+ const actual=normalize(raw);
+ if(actual===null)return false;
+ if(typeof expected==="number"&&typeof actual==="number")return Math.abs(actual-expected)<1e-9;
+ return actual===expected;
+}
+function renderSolution(title){
+ const steps=current.steps.map(step=>`<li>${escapeHtml(step)}</li>`).join("");
+ return `<div class="solution"><h3>${title}</h3><p><strong>Correct answers:</strong> Left: ${pretty(current.left)} · Right: ${pretty(current.right)} · Two-sided: ${pretty(current.both)}</p><strong>Follow this path through the workflow:</strong><ol>${steps}</ol></div>`;
+}
+function pretty(value){return typeof value==="number"?String(value):value==="DNE"?"DNE":value.replace("infinity","∞");}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function check(reveal=false){
+ if(!current)return;
+ const ids=["leftAnswer","rightAnswer","twoAnswer"];
+ const expected=[current.left,current.right,current.both];
+ const results=ids.map((id,i)=>equalAnswer($(id).value,expected[i]));
+ const all=results.every(Boolean);
+ const feedback=$("feedback");
+ feedback.className=`feedback ${all&&!reveal?"good":"bad"}`;
+ if(reveal){
+ feedback.innerHTML=`<h3>Solution revealed</h3><p>Use the reasoning below to see how each result follows from the function's behaviour.</p>${renderSolution("Solution path")}`;
+ return;
+ }
+ if(all){
+ feedback.innerHTML=`<h3>All three answers are correct.</h3><p>You correctly identified the left-hand, right-hand and two-sided limits.</p>`;
+ }else{
+ const names=["Left-hand limit","Right-hand limit","Two-sided limit"];
+ const status=results.map((ok,i)=>`${names[i]}: ${ok?"correct":"incorrect"}`).join(" · ");
+ feedback.innerHTML=`<h3>Not quite. Review the result and reasoning.</h3><p>${status}</p>${renderSolution("Correct answer and workflow path")}`;
+ }
+}
+$("checkButton").addEventListener("click",()=>check(false));
+$("nextButton").addEventListener("click",newExercise);
+$("revealButton").addEventListener("click",()=>check(true));
+["leftAnswer","rightAnswer","twoAnswer"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter")check(false);}));
+newExercise();
+</script>
+</body>
+</html>
