@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head> 
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Limit Lab — Learn Limits by Solving</title>
@@ -28,7 +28,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .primary{background:var(--blue);color:#fff}
 .secondary{background:#edf0f6;color:#25314a}
 .ghost{background:transparent;color:var(--blue);border:1px solid var(--line)}
-.answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.answers{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0}
+.answer-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.38fr);align-items:center;gap:14px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fbfcff}
+.answer-row label{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:1.04rem;color:var(--ink)}
+.limit-notation{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.limit-operator{display:inline-flex;flex-direction:column;align-items:center;line-height:1;font-size:1.08rem}
+.limit-operator sub{font-size:.68rem;margin-top:3px}
+.limit-expression{overflow-wrap:anywhere}
+@media(max-width:520px){.answer-row{grid-template-columns:1fr;gap:8px}}
 label{display:block;font-size:.83rem;font-weight:750;color:#35415a;margin-bottom:6px}
 input{width:100%;border:1px solid #cbd3e1;border-radius:9px;padding:11px 10px;font:inherit;color:var(--ink);min-width:0}
 input::placeholder{color:#9aa4b6}
@@ -40,7 +47,7 @@ input::placeholder{color:#9aa4b6}
 .feedback p{margin:5px 0}
 .solution{margin-top:12px;padding-top:12px;border-top:1px solid currentColor}
 .solution ol{padding-left:22px;margin:8px 0}
-.solution li{margin:6px 0}
+.solution li{margin:6px 0}\n.proof{margin-top:16px;padding:15px;background:#f6f8ff;border:1px solid #dce5ff;border-radius:11px;color:var(--ink)}\n.proof h4{margin:0 0 8px;font-size:1rem}\n.proof p{margin:7px 0}\n.proof ol{padding-left:22px;margin:9px 0}\n.proof li{margin:8px 0}\n.proof .proof-label{font-weight:800;color:#2448b7}\n.proof .mathline{font-family:Georgia,"Times New Roman",serif;font-size:1.04rem}
 .workflow-step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .workflow-step:last-child{border:0;padding-bottom:0}
 .number{width:28px;height:28px;flex:0 0 28px;border-radius:50%;display:grid;place-items:center;background:var(--blue-soft);color:#2448b7;font-weight:800;font-size:.85rem}
@@ -73,17 +80,17 @@ footer{max-width:1120px;margin:0 auto;padding:0 18px 30px;color:var(--muted);fon
 <div class="expression" id="expression" aria-live="polite">f(x) = x + 2</div>
 <div class="target" id="target">Find the limits as x approaches 1.</div>
 <div class="answers">
-<div>
-<label for="leftAnswer">Left-hand limit</label>
-<input id="leftAnswer" autocomplete="off" placeholder="e.g. 3, +infinity, DNE">
+<div class="answer-row">
+<label id="leftLabel" for="leftAnswer">Left-hand limit</label>
+<input id="leftAnswer" autocomplete="off" placeholder="Enter the limit">
 </div>
-<div>
-<label for="rightAnswer">Right-hand limit</label>
-<input id="rightAnswer" autocomplete="off" placeholder="e.g. 3, -infinity, DNE">
+<div class="answer-row">
+<label id="rightLabel" for="rightAnswer">Right-hand limit</label>
+<input id="rightAnswer" autocomplete="off" placeholder="Enter the limit">
 </div>
-<div>
-<label for="twoAnswer">Two-sided limit</label>
-<input id="twoAnswer" autocomplete="off" placeholder="e.g. 3, +infinity, DNE">
+<div class="answer-row">
+<label id="twoLabel" for="twoAnswer">Two-sided limit</label>
+<input id="twoAnswer" autocomplete="off" placeholder="Enter the limit">
 </div>
 </div>
 <p class="hint">Enter a number, +infinity, -infinity or DNE. You can also use ∞, -∞, inf, -inf or does not exist.</p>
@@ -125,7 +132,7 @@ footer{max-width:1120px;margin:0 auto;padding:0 18px 30px;color:var(--muted);fon
 </div>
 </aside>
 </main>
-<footer>Limit Lab is an educational practice tool. Its generated exercises use predefined mathematical patterns with varied parameters; explanations show the reasoning for the selected exercise.</footer>
+<footer>Limit Lab is an educational practice tool. Its generated exercises use predefined mathematical patterns with varied parameters; explanations include reasoning and a formal proof for each exercise.</footer>
 <script>
 const $ = id => document.getElementById(id);
 let current = null;
@@ -138,17 +145,17 @@ make:()=>{const a=pick([-3,-2,-1,1,2,3]);const m=pick([1,2,3,-1]);const b=pick([
 `Direct substitution gives ${m} × ${a} ${signed(b)} = ${L}.`,
 `Approaching from either side gives the same value, ${L}.`,
 `The left and right limits agree, so the two-sided limit is ${L}.`
-]);}
+],{type:"linear",m,b});}
 },
 {
 category:"Removable discontinuity",
-make:()=>{const a=pick([-3,-2,1,2,3]);const b=pick([-4,-1,2,5]);const L=a+b;return pack(`f(x) = (x² ${signed(-(a*a))}) / (x ${signed(-a)})`,a,L,L,L,[
+make:()=>{const a=pick([-3,-2,1,2,3]);const b=pick([-4,-1,2,5]);const L=2*a+b;return pack(`f(x) = ((x² ${signed(-(a*a))}) / (x ${signed(-a)})) ${signed(b)}`,a,L,L,L,[
 `Direct substitution produces 0/0, so substitution alone is inconclusive.`,
 `Factor the numerator: x² − ${a*a} = (x ${signed(-a)})(x ${signed(a)}).`,
-`For x ≠ ${a}, cancel the common factor. The expression simplifies to x ${signed(a)}.`,
+`For x ≠ ${a}, cancel the common factor. The expression simplifies to x ${signed(a)} ${signed(b)}.`,
 `As x approaches ${a} from either side, the simplified expression approaches ${L}.`,
 `Both one-sided limits equal ${L}, so the two-sided limit exists and equals ${L}.`
-]);}
+],{type:"removable",a,b});}
 },
 {
 category:"Jump discontinuity",
@@ -158,7 +165,7 @@ make:()=>{const left=pick([-3,-2,0,1,2]);let right=pick([-3,-2,0,1,2]);while(rig
 `For x values just to the right of ${a}, use the second branch. It is constant at ${right}.`,
 `Therefore the right-hand limit is ${right}.`,
 `The one-sided limits are different (${left} and ${right}), so the two-sided limit does not exist.`
-]);}
+],{type:"jump",left,right,a});}
 },
 {
 category:"Vertical asymptote",
@@ -167,7 +174,7 @@ make:()=>{const a=pick([-2,-1,0,1,2]);return pack(`f(x) = 1 / (x ${signed(-a)})`
 `Immediately to the left, x − (${a}) is negative and very close to zero. Its reciprocal tends to −∞.`,
 `Immediately to the right, x − (${a}) is positive and very close to zero. Its reciprocal tends to +∞.`,
 `The one-sided behaviours disagree, so the two-sided limit does not exist.`
-]);}
+],{type:"simple-pole",a});}
 },
 {
 category:"Positive infinite limit",
@@ -176,7 +183,7 @@ make:()=>{const a=pick([-2,-1,0,1,2]);return pack(`f(x) = 1 / (x ${signed(-a)})�
 `As x approaches ${a}, the squared denominator approaches zero through positive values.`,
 `Its reciprocal grows beyond every finite positive threshold from both sides.`,
 `Both one-sided limits are +∞, so the two-sided limit is +∞ (in the extended-real sense).`
-]);}
+],{type:"inverse-square",a,sign:1});}
 },
 {
 category:"Oscillating function",
@@ -185,7 +192,7 @@ make:()=>{return pack("f(x) = sin(1 / x)",0,"DNE","DNE","DNE",[
 `The sine function keeps oscillating between −1 and 1; it does not settle towards one value.`,
 `There are sequences approaching zero on which the function equals 1, and other sequences on which it equals −1.`,
 `Therefore neither one-sided limit exists, and the two-sided limit does not exist.`
-]);}
+],{type:"oscillating"});}
 },
 {
 category:"Negative infinite limit",
@@ -194,11 +201,11 @@ make:()=>{const a=pick([-2,-1,0,1,2]);return pack(`f(x) = −1 / (x ${signed(-a)
 `As x approaches ${a}, the denominator approaches zero through positive values.`,
 `The negative numerator makes the quotient decrease without bound on both sides.`,
 `Both one-sided limits are −∞, so the two-sided limit is −∞ (in the extended-real sense).`
-]);}
+],{type:"inverse-square",a,sign:-1});}
 }
 ];
 
-function pack(expr,a,left,right,both,steps){return {expr,a,left,right,both,steps};}
+function pack(expr,a,left,right,both,steps,proof){return {expr,a,left,right,both,steps,proof};}
 function pick(xs){return xs[Math.floor(Math.random()*xs.length)];}
 function signed(n){return n<0?`− ${Math.abs(n)}`:`+ ${n}`;}
 function linear(m,b){let first=m===1?"x":m===-1?"−x":`${m}x`;return b===0?first:`${first} ${signed(b)}`;}
@@ -207,7 +214,12 @@ function newExercise(){
  current=source.make();
  $("category").textContent=source.category;
  $("expression").textContent=current.expr;
- $("target").textContent=`Find the left-hand, right-hand and two-sided limits as x approaches ${current.a}.`;
+ $("target").textContent=`Evaluate each limit:`;
+ const formula=current.expr.replace(/^f\(x\)\s*=\s*/, "");
+ const notation=(side)=>`<span class="limit-notation"><span class="limit-operator">lim<sub>x → ${current.a}${side?`<sup>${side}</sup>`:""}</sub></span><span class="limit-expression">${escapeHtml(formula)}</span><span>=</span></span>`;
+ $("leftLabel").innerHTML=notation("−");
+ $("rightLabel").innerHTML=notation("+");
+ $("twoLabel").innerHTML=notation("");
  ["leftAnswer","rightAnswer","twoAnswer"].forEach(id=>$(id).value="");
  $("feedback").className="feedback";
  $("feedback").innerHTML="";
@@ -229,7 +241,43 @@ function equalAnswer(raw,expected){
 }
 function renderSolution(title){
  const steps=current.steps.map(step=>`<li>${escapeHtml(step)}</li>`).join("");
- return `<div class="solution"><h3>${title}</h3><p><strong>Correct answers:</strong> Left: ${pretty(current.left)} · Right: ${pretty(current.right)} · Two-sided: ${pretty(current.both)}</p><strong>Follow this path through the workflow:</strong><ol>${steps}</ol></div>`;
+ return `<div class="solution"><h3>${title}</h3><p><strong>Correct answers:</strong> Left: ${pretty(current.left)} · Right: ${pretty(current.right)} · Two-sided: ${pretty(current.both)}</p><strong>Follow this path through the workflow:</strong><ol>${steps}</ol>${renderProof(current.proof)}</div>`;
+}
+function renderProof(proof){
+ const p=proof;
+ let heading="Formal proof";
+ let intro="";
+ let lines=[];
+ if(p.type==="linear"){
+  heading="Proof using the ε–δ definition";
+  const delta=p.m===0?"choose δ = 1 for every ε > 0":`choose δ = ε / |${p.m}|`;
+  const bound=p.m===0?"|f(x) − L| = 0 < ε":`|f(x) − L| = |${p.m}| · |x − ${current.a}| < |${p.m}| · δ = ε`;
+  intro=`We prove that the limit is ${pretty(current.both)}. Let ε > 0 be arbitrary and ${delta}.`;
+  lines=[`If 0 < |x − ${current.a}| < δ, then`,`|f(x) − L| = ${p.m===0?"0":`|${p.m}| · |x − ${current.a}|`}.`,bound,"Thus, whenever x is sufficiently close to the target, f(x) is within ε of L. The same estimate applies from the left and from the right."];
+ }else if(p.type==="removable"){
+  heading="Proof using the ε–δ definition";
+  intro=`For x ≠ ${p.a}, factor and cancel the common factor. The function is equal to x + ${p.a} + (${p.b}) near the target. Its proposed limit is L = ${2*p.a+p.b}. Let ε > 0 and choose δ = ε.`;
+  lines=[`If 0 < |x − ${p.a}| < δ, then`,`|f(x) − L| = |x + ${p.a} + (${p.b}) − (${2*p.a+p.b})| = |x − ${p.a}| < δ = ε.`,`Therefore the function approaches ${2*p.a+p.b} from both sides. The fact that the original expression is undefined at x = ${p.a} does not affect the limit.`];
+ }else if(p.type==="jump"){
+  heading="Proof that the two-sided limit does not exist";
+  intro=`On the interval immediately to the left of ${p.a}, the function is constantly ${p.left}; on the interval immediately to the right, it is constantly ${p.right}.`;
+  lines=[`Hence the left-hand limit is ${p.left} and the right-hand limit is ${p.right}.`,`Because ${p.left} ≠ ${p.right}, the one-sided limits are unequal.`,`A two-sided limit can exist only if the two one-sided limits are equal. Therefore the two-sided limit does not exist.`];
+ }else if(p.type==="simple-pole"){
+  heading="Proof using the definition of infinite limits";
+  intro=`Consider f(x) = 1 / (x − ${p.a}). Let M > 0 be arbitrary and choose δ = 1 / M.`;
+  lines=[`If 0 < ${p.a} − x < δ, then x − ${p.a} is negative and |x − ${p.a}| < 1/M. Thus 1/(x − ${p.a}) < −M. The left-hand limit is −∞.`,`If 0 < x − ${p.a} < δ, then 0 < x − ${p.a} < 1/M. Thus 1/(x − ${p.a}) > M. The right-hand limit is +∞.`,`The one-sided limits disagree, so the two-sided limit does not exist.`];
+ }else if(p.type==="inverse-square"){
+  heading="Proof using the definition of infinite limits";
+  const direction=p.sign>0?"+∞":"−∞";
+  intro=`Let M > 0 be arbitrary. Choose δ = 1 / √M.`;
+  lines=[`If 0 < |x − ${p.a}| < δ, then 0 < (x − ${p.a})² < δ² = 1/M.`,`Taking reciprocals gives 1/(x − ${p.a})² > M.`,`If the numerator is ${p.sign>0?"positive 1":"negative 1"}, then f(x) ${p.sign>0?"> M":"< −M"}. This holds on both sides of ${p.a}.`,`Since this is true for every M > 0, both one-sided limits are ${direction}, and so is the two-sided limit (in the extended-real sense).`];
+ }else if(p.type==="oscillating"){
+  heading="Proof using two sequences";
+  intro="A limit can exist only if every sequence approaching the target produces function values approaching the same limit.";
+  lines=[`For n = 1, 2, 3, …, let xₙ = 1 / (π/2 + 2πn). Then xₙ approaches 0 from the right, but sin(1/xₙ) = 1 for every n.`,`Let yₙ = 1 / (3π/2 + 2πn). Then yₙ also approaches 0 from the right, but sin(1/yₙ) = −1 for every n.`,`Both sequences approach the same target from the same side, while their function values approach different values. Therefore the right-hand limit does not exist.`,`Using the negative sequences −xₙ and −yₙ gives the same contradiction from the left. Thus neither one-sided limit exists, and the two-sided limit does not exist.`];
+ }
+ const items=lines.map(line=>`<li>${escapeHtml(line)}</li>`).join("");
+ return `<section class="proof"><h4>${heading}</h4><p>${escapeHtml(intro)}</p><ol>${items}</ol></section>`;
 }
 function pretty(value){return typeof value==="number"?String(value):value==="DNE"?"DNE":value.replace("infinity","∞");}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
